@@ -1,4 +1,5 @@
 import HeroBlock from "./components/HeroBlock/HeroBlock";
+import HowltWorks from "./components/HowltWorks/HowltWorks";
 import NavBar from "./components/NavBar/Navbar";
 
 
@@ -8,6 +9,8 @@ export default function Home() {
      <NavBar />
 
      <HeroBlock />
+
+     <HowltWorks />
     </div>
   );
 }
