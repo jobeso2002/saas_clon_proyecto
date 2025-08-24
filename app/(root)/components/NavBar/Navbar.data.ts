@@ -9,7 +9,7 @@ export const links =[
     },
     {
         name:"Contact",
-        href:"#cta"
+        href:"#contact"
     },
     {
         name:"Dashboard",
