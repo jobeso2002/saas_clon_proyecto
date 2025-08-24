@@ -1,3 +1,4 @@
+import Contact from "./components/Contact/Contact";
 import HeroBlock from "./components/HeroBlock/HeroBlock";
 import HowltWorks from "./components/HowltWorks/HowltWorks";
 import NavBar from "./components/NavBar/Navbar";
@@ -14,6 +15,8 @@ export default function Home() {
      <HowltWorks />
 
      <Precing />
+
+     <Contact />
     </div>
   );
 }
