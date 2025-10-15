@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import React from "react";
+import React, { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -26,8 +26,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { difficulties, roles } from "./FormCreateInterview.data";
+import { useRouter } from "next/navigation";
+import axios from "axios";
 
 export default function FormCreateInterview() {
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -37,9 +41,18 @@ export default function FormCreateInterview() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
-    console.log(values);
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+    setIsLoading(true);
+    try {
+      const response = await axios.post("/api/create-interview", values);
+      router.push(`/interviews/${response.data.id}`);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsLoading(false);
+    }
   };
+
   return (
     <Form {...form}>
       <form
@@ -120,6 +133,7 @@ export default function FormCreateInterview() {
           type="submit"
           className="w-full bg-gradient-to-r from-purple-600 to-blue-600
         font-bold py-3 px-6 rounded-lg hover:from-purple-700 hover:to-blue-700 transition-all duration-300"
+        disabled={isLoading}
         >
           Start Interview
           <Mic />

@@ -1,7 +1,9 @@
 import { db } from "@/lib/db";
 import { auth } from "@clerk/nextjs/server";
 import { CheckCircle, ClipboardCheck, Clock, TrendingUp } from "lucide-react";
-import MetricCard from "../components/MetricCard/MetricCard";
+import MetricCard from "./components/MetricCard/MetricCard";
+import InterviewsList from "./components/InterviewsList/InterviewsList";
+
 
 export default async function DashboardPage() {
   const { userId } = await auth();
@@ -64,6 +66,7 @@ export default async function DashboardPage() {
           </div>
         </div>
       </div>
+      <InterviewsList />
     </div>
   );
 }

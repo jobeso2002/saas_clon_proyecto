@@ -1,5 +1,5 @@
 "use client";
-import StatusPaid from "./StatusPaid/StatusPaid";
+
 import StatusFreeTria from "./StatusFreeTria/StatusFreeTria";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import StatusPaid from "./StatusPaid/StatusPaid";
 
 export default function AccessStatus() {
   const [open, setOpen] = useState(false);

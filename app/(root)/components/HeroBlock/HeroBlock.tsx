@@ -32,6 +32,7 @@ export default function HeroBlock() {
               ]}
               wrapper="span"
               speed={70}
+              
               repeat={Infinity}
             />
           </span>

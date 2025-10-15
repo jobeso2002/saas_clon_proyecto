@@ -2,7 +2,8 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import React from 'react'
 
 import { SignedIn, UserButton } from "@clerk/nextjs"
-import { AppSidebar } from "../components/AppSiderBar"
+import { AppSidebar } from "./components/AppSiderBar"
+
 
 export const metadata = {
     title: "Dashboard | TechJob",
