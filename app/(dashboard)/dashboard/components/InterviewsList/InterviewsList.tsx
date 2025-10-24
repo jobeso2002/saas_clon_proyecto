@@ -7,11 +7,29 @@ import InterviewsImage from "./InterviewsImage/InterviewsImage";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { StripeDialogPayment } from "@/components/shared";
 
 export default function InterviewsList() {
   const [interviews, setInterviews] = useState<Interview[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [hasUsedFreeTrial, setHasUsedFreeTrial] = useState<boolean | null>(
+    null
+  );
+  const [hasPaid, setHasPaid] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const fetchUserStatus = async () => {
+      try {
+        const res = await axios.get("/api/user/status");
+        setHasPaid(res.data.hasPaid);
+        setHasUsedFreeTrial(res.data.hasUsedFreeTrial);
+      } catch (error) {
+        console.log("Error", error);
+      }
+    };
+    fetchUserStatus();
+  }, []);
 
   useEffect(() => {
     const fetchInterviews = async () => {
@@ -41,7 +59,9 @@ export default function InterviewsList() {
       >
         <div className="flex justify-between items-center">
           <h2>Last Interviews</h2>
-          <BtnCreateInterview />
+
+          {(hasPaid || !hasUsedFreeTrial) && <BtnCreateInterview />}
+          {!hasPaid && hasUsedFreeTrial && <StripeDialogPayment />}
         </div>
 
         <div className="mt-4">

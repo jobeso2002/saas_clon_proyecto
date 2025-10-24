@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
+import { currentUser } from "@clerk/nextjs/server";
+import { tr } from "zod/v4/locales";
 
 export async function POST(
   req: Request,
@@ -7,6 +9,11 @@ export async function POST(
 ) {
   const { id } = await params;
   const { transcript } = await req.json();
+const user = await currentUser();
+
+if (!user) {
+    return NextResponse.json("Unauthorized", { status: 401 });
+}
 
   await db.interview.update({
     where: { id },
@@ -15,5 +22,14 @@ export async function POST(
       transcript: transcript || [],
     },
   });
+
+  await db.user.update({
+    where:{id:user.id},
+    data:{
+      hasUsedFreeTrial:true
+    }
+  })
+
+
   return NextResponse.json({ message: "Entrevista completada successfully" });
 }

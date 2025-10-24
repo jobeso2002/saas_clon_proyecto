@@ -1,3 +1,4 @@
+"use client";
 import BtnCreateInterview from "@/components/shared/BtnCreateInterview/BtnCreateInterview";
 import Logo from "@/components/shared/Logo/Logo";
 import {
@@ -23,7 +24,9 @@ import {
   WalletCards,
 } from "lucide-react";
 import AccessStatus from "./AccessStatus/AccessStatus";
-
+import { useEffect, useState } from "react";
+import axios from "axios";
+import { StripeDialogPayment } from "@/components/shared";
 
 // Menu items.
 const items = [
@@ -55,15 +58,34 @@ const items = [
 ];
 
 export function AppSidebar() {
+  const [hasUsedFreeTrial, setHasUsedFreeTrial] = useState<boolean | null>(
+    null
+  );
+  const [hasPaid, setHasPaid] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const fetchUserStatus = async () => {
+      try {
+        const res = await axios.get("/api/user/status");
+        setHasPaid(res.data.hasPaid);
+        setHasUsedFreeTrial(res.data.hasUsedFreeTrial);
+      } catch (error) {
+        console.log("Error", error);
+      }
+    };
+    fetchUserStatus();
+  }, []);
+
   return (
     <Sidebar className="text-white">
       <SidebarHeader>
         <Logo />
       </SidebarHeader>
       <SidebarContent>
-      <SidebarGroup>
-        <BtnCreateInterview />
-      </SidebarGroup>
+        <SidebarGroup>
+          {(hasPaid || !hasUsedFreeTrial) && <BtnCreateInterview />}
+          {!hasPaid && hasUsedFreeTrial && <StripeDialogPayment />}
+        </SidebarGroup>
 
         <SidebarGroup>
           <SidebarGroupContent>
@@ -82,10 +104,9 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter >
+      <SidebarFooter>
         <AccessStatus />
-      </SidebarFooter >
-
+      </SidebarFooter>
     </Sidebar>
   );
 }
