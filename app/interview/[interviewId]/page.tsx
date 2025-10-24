@@ -117,7 +117,7 @@ export default function InterviewPage() {
   }
 
   return (
-    <div className="max-w-6xl h-full mx-auto p-6 space-y-6 flex flex-col justify-center items-center">
+    <div className="max-w-6xl h-screen mx-auto p-6 space-y-6 flex flex-col items-center">
       <div className="flex items-center justify-between w-full">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
