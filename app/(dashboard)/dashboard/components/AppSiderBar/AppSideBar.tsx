@@ -7,19 +7,15 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import {
-  Calendar,
   FlaskConical,
   Home,
-  Inbox,
   ScrollText,
-  Search,
   Settings,
   WalletCards,
 } from "lucide-react";
