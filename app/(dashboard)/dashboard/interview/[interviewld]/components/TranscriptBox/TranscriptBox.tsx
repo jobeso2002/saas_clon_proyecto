@@ -1,4 +1,3 @@
-import { ms } from "zod/v4/locales";
 import { TranscriptBoxProps } from "./TranscriptBox.types";
 import { Bot } from "lucide-react";
 

@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkle, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import React from "react";
 import { ContactData } from "./Contact.data";
 
