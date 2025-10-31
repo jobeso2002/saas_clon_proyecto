@@ -16,6 +16,7 @@ datasource db {
 
 model User {
     id String @id @default(cuid())
+    userId String @unique
     name String? 
     email String? @unique
     hasUsedFreeTrial Boolean @default(false)
@@ -40,7 +41,7 @@ model Interview {
     completedAt DateTime?
     transcript String?
 
-    user User @relation(fields: [userId], references: [id])
+    user User @relation(fields: [userId], references: [userId])
 
     createdAt DateTime @default(now())
 }
@@ -50,7 +51,7 @@ model Payment {
     userId String
     amount Float
     
-    user User @relation(fields: [userId], references: [id])
+    user User @relation(fields: [userId], references: [userId])
 
     createdAt DateTime @default(now())
 }

@@ -9,11 +9,11 @@ export async function POST(
 ) {
   const { id } = await params;
   const { transcript } = await req.json();
-const user = await currentUser();
+  const user = await currentUser();
 
-if (!user) {
+  if (!user) {
     return NextResponse.json("Unauthorized", { status: 401 });
-}
+  }
 
   await db.interview.update({
     where: { id },
@@ -24,12 +24,11 @@ if (!user) {
   });
 
   await db.user.update({
-    where:{id:user.id},
-    data:{
-      hasUsedFreeTrial:true
-    }
-  })
-
+    where: { userId: user.id },
+    data: {
+      hasUsedFreeTrial: true,
+    },
+  });
 
   return NextResponse.json({ message: "Entrevista completada successfully" });
 }
