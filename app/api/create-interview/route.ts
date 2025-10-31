@@ -1,26 +1,29 @@
 import { db } from "@/lib/db";
-import { auth } from "@clerk/nextjs/server";
+import { auth, currentUser } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
-  try {
-    const { userId } = await auth();
+  const user = await currentUser()
 
-    if (!userId) {
+  try {
+    
+
+    if (!user) {
       return new NextResponse("Unauthorized", { status: 401 });
     }
 
     // Verificar o crear usuario
-    let user = await db.user.findUnique({
-      where: { id: userId },
+    let userTmp = await db.user.findUnique({
+      where: { userId: user.id },
     });
 
-    if (!user) {
-      user = await db.user.create({
+    if (!userTmp) {
+      userTmp = await db.user.create({
         data: { 
-          id: userId,
-          email: null
-        } as any,
+          userId: user.id,
+          email: user?.emailAddresses[0].emailAddress,
+          name: user.firstName,
+        },
       });
     }
 
@@ -29,7 +32,7 @@ export async function POST(req: Request) {
     // Crear la entrevista
     const interview = await db.interview.create({
       data: {
-        userId: userId,
+        userId: userTmp.id,
         name: name,
         rol: rol,
         difficulty: level,
@@ -42,5 +45,5 @@ export async function POST(req: Request) {
   } catch (error) {
     console.log("Error creating interview:", error);
     return new NextResponse("Internal error", { status: 500 });
-  }
+  } 
 }
